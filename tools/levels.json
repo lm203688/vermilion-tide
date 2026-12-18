@@ -1,0 +1,644 @@
+[
+ {
+  "number": 1,
+  "chapter": 0,
+  "level_in_chapter": 0,
+  "grid": [
+   "1110001",
+   "1113111",
+   "1010201",
+   "0111301",
+   "2201001",
+   "0111111",
+   "0210111"
+  ],
+  "par": 3,
+  "solution": [
+   0,
+   2,
+   3
+  ],
+  "initial_flood": 29,
+  "colors_used": 4,
+  "attempts": 4065
+ },
+ {
+  "number": 2,
+  "chapter": 0,
+  "level_in_chapter": 1,
+  "grid": [
+   "0310100",
+   "0000100",
+   "4000140",
+   "0110001",
+   "1011000",
+   "1001000",
+   "0000301"
+  ],
+  "par": 4,
+  "solution": [
+   3,
+   4,
+   0,
+   1
+  ],
+  "initial_flood": 19,
+  "colors_used": 4,
+  "attempts": 59
+ },
+ {
+  "number": 3,
+  "chapter": 0,
+  "level_in_chapter": 2,
+  "grid": [
+   "0001011",
+   "1000111",
+   "0010002",
+   "0000001",
+   "0021121",
+   "0011022",
+   "1101420"
+  ],
+  "par": 4,
+  "solution": [
+   1,
+   2,
+   0,
+   4
+  ],
+  "initial_flood": 21,
+  "colors_used": 4,
+  "attempts": 153
+ },
+ {
+  "number": 4,
+  "chapter": 0,
+  "level_in_chapter": 3,
+  "grid": [
+   "2221221",
+   "1123202",
+   "4221100",
+   "2201022",
+   "0222222",
+   "1001242",
+   "2221211"
+  ],
+  "par": 5,
+  "solution": [
+   0,
+   2,
+   1,
+   3,
+   4
+  ],
+  "initial_flood": 19,
+  "colors_used": 5,
+  "attempts": 240
+ },
+ {
+  "number": 5,
+  "chapter": 1,
+  "level_in_chapter": 0,
+  "grid": [
+   "1001010",
+   "1113014",
+   "1111130",
+   "3411110",
+   "1401111",
+   "0010100",
+   "1010001"
+  ],
+  "par": 5,
+  "solution": [
+   0,
+   3,
+   4,
+   0,
+   1
+  ],
+  "initial_flood": 18,
+  "colors_used": 4,
+  "attempts": 118
+ },
+ {
+  "number": 6,
+  "chapter": 1,
+  "level_in_chapter": 1,
+  "grid": [
+   "2122212",
+   "2100212",
+   "1101210",
+   "0101112",
+   "2111330",
+   "1122222",
+   "1110010"
+  ],
+  "par": 5,
+  "solution": [
+   1,
+   2,
+   0,
+   1,
+   3
+  ],
+  "initial_flood": 2,
+  "colors_used": 4,
+  "attempts": 138
+ },
+ {
+  "number": 7,
+  "chapter": 1,
+  "level_in_chapter": 2,
+  "grid": [
+   "4124112",
+   "2111102",
+   "1111011",
+   "2121100",
+   "0101212",
+   "1211020",
+   "1220421"
+  ],
+  "par": 6,
+  "solution": [
+   1,
+   0,
+   2,
+   0,
+   1,
+   4
+  ],
+  "initial_flood": 1,
+  "colors_used": 4,
+  "attempts": 10
+ },
+ {
+  "number": 8,
+  "chapter": 1,
+  "level_in_chapter": 3,
+  "grid": [
+   "0003421",
+   "2004012",
+   "4002112",
+   "3301200",
+   "1300302",
+   "2211004",
+   "1111011"
+  ],
+  "par": 6,
+  "solution": [
+   3,
+   0,
+   4,
+   0,
+   2,
+   1
+  ],
+  "initial_flood": 10,
+  "colors_used": 5,
+  "attempts": 47
+ },
+ {
+  "number": 9,
+  "chapter": 2,
+  "level_in_chapter": 0,
+  "grid": [
+   "1000001",
+   "3022122",
+   "2222001",
+   "0210011",
+   "1200141",
+   "2002121",
+   "1001211"
+  ],
+  "par": 6,
+  "solution": [
+   3,
+   2,
+   0,
+   1,
+   2,
+   4
+  ],
+  "initial_flood": 1,
+  "colors_used": 5,
+  "attempts": 8
+ },
+ {
+  "number": 10,
+  "chapter": 2,
+  "level_in_chapter": 1,
+  "grid": [
+   "1100021",
+   "2101203",
+   "2120113",
+   "4124212",
+   "0111002",
+   "1131011",
+   "1212220"
+  ],
+  "par": 6,
+  "solution": [
+   0,
+   2,
+   0,
+   1,
+   3,
+   4
+  ],
+  "initial_flood": 12,
+  "colors_used": 5,
+  "attempts": 5
+ },
+ {
+  "number": 11,
+  "chapter": 2,
+  "level_in_chapter": 2,
+  "grid": [
+   "0212210",
+   "1112123",
+   "2120211",
+   "0121111",
+   "2402102",
+   "0102100",
+   "2201112"
+  ],
+  "par": 7,
+  "solution": [
+   1,
+   2,
+   4,
+   1,
+   0,
+   2,
+   3
+  ],
+  "initial_flood": 1,
+  "colors_used": 5,
+  "attempts": 13
+ },
+ {
+  "number": 12,
+  "chapter": 2,
+  "level_in_chapter": 3,
+  "grid": [
+   "0021201",
+   "1111040",
+   "1431023",
+   "1322221",
+   "1111222",
+   "0020401",
+   "1020022"
+  ],
+  "par": 7,
+  "solution": [
+   1,
+   0,
+   2,
+   3,
+   0,
+   1,
+   4
+  ],
+  "initial_flood": 2,
+  "colors_used": 5,
+  "attempts": 18
+ },
+ {
+  "number": 13,
+  "chapter": 3,
+  "level_in_chapter": 0,
+  "grid": [
+   "2144123",
+   "2133322",
+   "2204031",
+   "2111323",
+   "2241211",
+   "1241304",
+   "2120312"
+  ],
+  "par": 7,
+  "solution": [
+   1,
+   3,
+   0,
+   4,
+   2,
+   1,
+   3
+  ],
+  "initial_flood": 8,
+  "colors_used": 5,
+  "attempts": 10
+ },
+ {
+  "number": 14,
+  "chapter": 3,
+  "level_in_chapter": 1,
+  "grid": [
+   "3332213",
+   "3133223",
+   "1331213",
+   "1213421",
+   "3331141",
+   "3223024",
+   "1303322"
+  ],
+  "par": 7,
+  "solution": [
+   2,
+   3,
+   1,
+   3,
+   0,
+   2,
+   4
+  ],
+  "initial_flood": 8,
+  "colors_used": 5,
+  "attempts": 39
+ },
+ {
+  "number": 15,
+  "chapter": 3,
+  "level_in_chapter": 2,
+  "grid": [
+   "1301010",
+   "1003332",
+   "1223200",
+   "3334233",
+   "0423031",
+   "2442312",
+   "3023033"
+  ],
+  "par": 8,
+  "solution": [
+   3,
+   4,
+   2,
+   3,
+   1,
+   0,
+   2,
+   3
+  ],
+  "initial_flood": 3,
+  "colors_used": 5,
+  "attempts": 1
+ },
+ {
+  "number": 16,
+  "chapter": 3,
+  "level_in_chapter": 3,
+  "grid": [
+   "2201334",
+   "2303033",
+   "0333221",
+   "2034113",
+   "1333304",
+   "2210441",
+   "1203204"
+  ],
+  "par": 8,
+  "solution": [
+   0,
+   3,
+   4,
+   2,
+   0,
+   1,
+   3,
+   4
+  ],
+  "initial_flood": 3,
+  "colors_used": 5,
+  "attempts": 8
+ },
+ {
+  "number": 17,
+  "chapter": 4,
+  "level_in_chapter": 0,
+  "grid": [
+   "3024430",
+   "3032212",
+   "0301113",
+   "2101323",
+   "3144211",
+   "3014441",
+   "0203301"
+  ],
+  "par": 8,
+  "solution": [
+   0,
+   2,
+   1,
+   4,
+   1,
+   3,
+   0,
+   2
+  ],
+  "initial_flood": 2,
+  "colors_used": 5,
+  "attempts": 7
+ },
+ {
+  "number": 18,
+  "chapter": 4,
+  "level_in_chapter": 1,
+  "grid": [
+   "1203104",
+   "3030430",
+   "3133100",
+   "4433330",
+   "3313314",
+   "4333203",
+   "4422402"
+  ],
+  "par": 8,
+  "solution": [
+   2,
+   0,
+   3,
+   1,
+   0,
+   2,
+   3,
+   4
+  ],
+  "initial_flood": 1,
+  "colors_used": 5,
+  "attempts": 3
+ },
+ {
+  "number": 19,
+  "chapter": 4,
+  "level_in_chapter": 2,
+  "grid": [
+   "4434332",
+   "1433120",
+   "0014443",
+   "4242440",
+   "0440212",
+   "0232311",
+   "2240202"
+  ],
+  "par": 8,
+  "solution": [
+   0,
+   1,
+   4,
+   1,
+   3,
+   2,
+   0,
+   4
+  ],
+  "initial_flood": 3,
+  "colors_used": 5,
+  "attempts": 13
+ },
+ {
+  "number": 20,
+  "chapter": 4,
+  "level_in_chapter": 3,
+  "grid": [
+   "3004034",
+   "3424242",
+   "1331200",
+   "2441112",
+   "1140342",
+   "0022201",
+   "4330303"
+  ],
+  "par": 9,
+  "solution": [
+   0,
+   4,
+   1,
+   0,
+   2,
+   0,
+   1,
+   3,
+   4
+  ],
+  "initial_flood": 2,
+  "colors_used": 5,
+  "attempts": 4
+ },
+ {
+  "number": 21,
+  "chapter": 5,
+  "level_in_chapter": 0,
+  "grid": [
+   "4332233",
+   "0004440",
+   "4014041",
+   "2220431",
+   "1241242",
+   "1301010",
+   "1020212"
+  ],
+  "par": 8,
+  "solution": [
+   0,
+   2,
+   4,
+   3,
+   4,
+   1,
+   0,
+   2
+  ],
+  "initial_flood": 1,
+  "colors_used": 5,
+  "attempts": 14
+ },
+ {
+  "number": 22,
+  "chapter": 5,
+  "level_in_chapter": 1,
+  "grid": [
+   "0032341",
+   "4041343",
+   "4012022",
+   "1003301",
+   "4403234",
+   "3114010",
+   "4012113"
+  ],
+  "par": 9,
+  "solution": [
+   1,
+   2,
+   1,
+   0,
+   2,
+   0,
+   3,
+   1,
+   4
+  ],
+  "initial_flood": 7,
+  "colors_used": 5,
+  "attempts": 2
+ },
+ {
+  "number": 23,
+  "chapter": 5,
+  "level_in_chapter": 2,
+  "grid": [
+   "4434104",
+   "4020432",
+   "0131402",
+   "3331332",
+   "3141444",
+   "4124420",
+   "0402044"
+  ],
+  "par": 9,
+  "solution": [
+   0,
+   3,
+   1,
+   4,
+   1,
+   0,
+   2,
+   3,
+   4
+  ],
+  "initial_flood": 3,
+  "colors_used": 5,
+  "attempts": 3
+ },
+ {
+  "number": 24,
+  "chapter": 5,
+  "level_in_chapter": 3,
+  "grid": [
+   "1310343",
+   "1323432",
+   "4321031",
+   "4330321",
+   "4444210",
+   "2140402",
+   "1420200"
+  ],
+  "par": 9,
+  "solution": [
+   3,
+   4,
+   2,
+   1,
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "initial_flood": 2,
+  "colors_used": 5,
+  "attempts": 6
+ }
+]

@@ -1,0 +1,36 @@
+; Engine configuration file.
+; Hidden Ones: The Vermilion Tide - Godot 4.8 pigment-flood story puzzle.
+
+config_version=5
+
+[application]
+
+config/name="Hidden Ones: The Vermilion Tide"
+run/main_scene="res://scenes/Main.tscn"
+config/description="A story-rich colour-flood mystery on Mowbray Spit. On one storm night in 1929, colour restorer Vesper Lyle restores twenty-four pigment vats and uncovers what the Harbour Trust drowned in 1909 and buried again in 1922."
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://assets/icon.png"
+boot_splash/bg_color=Color(0.026, 0.016, 0.020, 1)
+boot_splash/show_image=false
+
+[display]
+
+window/size/viewport_width=360
+window/size/viewport_height=640
+window/size/window_width_override=720
+window/size/window_height_override=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=1
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.026, 0.016, 0.020, 1)

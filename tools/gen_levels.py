@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Deterministic level generator for Hidden Ones: The Vermilion Tide.
+
+Generates 24 seven-by-seven five-pigment flood boards. Every par is the
+provable minimum number of colour floods from the top-left corner to one
+unified tide, computed by breadth-first search over board states. Also
+writes scripts/level_data.gd so the Godot build is byte-reproducible.
+"""
+import collections
+import json
+import os
+import random
+
+N = 7
+CELLS = N * N
+SEED = 20261220
+COLORS = 5
+
+NEIGH = []
+for _i in range(CELLS):
+    _r, _c = divmod(_i, N)
+    _nb = []
+    for _dr, _dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        _rr, _cc = _r + _dr, _c + _dc
+        if 0 <= _rr < N and 0 <= _cc < N:
+            _nb.append(_rr * N + _cc)
+    NEIGH.append(tuple(_nb))
+
+
+def flood_cells(board):
+    color = board[0]
+    seen = {0}
+    stack = [0]
+    while stack:
+        i = stack.pop()
+        for j in NEIGH[i]:
+            if j not in seen and board[j] == color:
+                seen.add(j)
+                stack.append(j)
+    return seen
+
+
+def apply_flood(board, flooded, color):
+    out = list(board)
+    for i in flooded:
+        out[i] = color
+    return tuple(out)
+
+
+def boundary_colors(board, flooded):
+    cand = set()
+    for i in flooded:
+        for j in NEIGH[i]:
+            if j not in flooded:
+                cand.add(board[j])
+    cand.discard(board[0])
+    return sorted(cand)
+
+
+def solve(board):
+    """BFS over canonical board states; returns (par, solution colors)."""
+    start = tuple(board)
+    if len(set(start)) == 1:
+        return 0, []
+    q = collections.deque([start])
+    parent = {start: None}
+    move = {}
+    depth = {start: 0}
+    while q:
+        cur = q.popleft()
+        d = depth[cur]
+        flooded = flood_cells(cur)
+        for col in boundary_colors(cur, flooded):
+            nb = apply_flood(cur, flooded, col)
+            if nb in parent:
+                continue
+            parent[nb] = cur
+            move[nb] = col
+            depth[nb] = d + 1
+            if len(set(nb)) == 1:
+                seq = []
+                w = nb
+                while parent[w] is not None:
+                    seq.append(move[w])
+                    w = parent[w]
+                seq.reverse()
+                return d + 1, seq
+            q.append(nb)
+    return 999, []
+
+
+def candidate(rng, base, extra_prob):
+    board = [rng.randrange(base) for _ in range(CELLS)]
+    for i in range(CELLS):
+        if rng.random() < extra_prob:
+            board[i] = rng.randrange(base, COLORS)
+    return board
+
+
+def main():
+    rng = random.Random(SEED)
+    # target par, base palette size, extra-pigment probability, min distinct colours
+    plan = [
+        # Chapter I  The Oyster Gate — gentle onboarding
+        (3, 2, 0.16, 4), (4, 2, 0.18, 4), (4, 2, 0.20, 4), (5, 3, 0.06, 4),
+        # Chapter II The Madder Shed
+        (5, 2, 0.22, 4), (5, 3, 0.08, 4), (6, 3, 0.10, 4), (6, 3, 0.12, 4),
+        # Chapter III The Drying Lofts
+        (6, 3, 0.10, 4), (6, 3, 0.14, 5), (7, 3, 0.16, 5), (7, 3, 0.18, 5),
+        # Chapter IV The Colour Vault
+        (7, 4, 0.08, 5), (7, 4, 0.10, 5), (8, 4, 0.12, 5), (8, 4, 0.15, 5),
+        # Chapter V  The Cistern
+        (8, 4, 0.15, 5), (8, 4, 0.18, 5), (8, 4, 0.20, 5), (9, 4, 0.20, 5),
+        # Chapter VI The Vermilion Tide
+        (8, 4, 0.18, 5), (9, 4, 0.22, 5), (9, 4, 0.24, 5), (9, 5, 0.0, 5),
+    ]
+    levels = []
+    for g, (target, base, ep, min_colors) in enumerate(plan):
+        found = None
+        for attempt in range(20000):
+            b = candidate(rng, base, ep)
+            if len(set(b)) < min_colors:
+                continue
+            fc = flood_cells(b)
+            if len(fc) >= CELLS - 5:
+                continue
+            par, seq = solve(b)
+            if par != target:
+                continue
+            found = {
+                "number": g + 1,
+                "chapter": g // 4,
+                "level_in_chapter": g % 4,
+                "grid": ["".join(str(b[r * N + c]) for c in range(N)) for r in range(N)],
+                "par": par,
+                "solution": seq,
+                "initial_flood": len(fc),
+                "colors_used": len(set(b)),
+                "attempts": attempt + 1,
+            }
+            break
+        if not found:
+            raise SystemExit(f"FAILED level {g + 1} target par {target}")
+        levels.append(found)
+        print(f"#{found['number']:02d} ch{found['chapter']+1}-{found['level_in_chapter']+1} "
+              f"par={par} colors={found['colors_used']} flood={found['initial_flood']} "
+              f"attempts={found['attempts']} solution={''.join(map(str, seq))}")
+
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "levels.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(levels, f, ensure_ascii=False, indent=1)
+
+    gd = ["extends RefCounted",
+          "## Generated by tools/gen_levels.py — 24 deterministic pigment-tide boards, 7x7.",
+          "",
+          "const LEVELS := ["]
+    for lv in levels:
+        gd.append("\t{")
+        gd.append('\t\t"number": %d,' % lv["number"])
+        gd.append('\t\t"chapter": %d,' % lv["chapter"])
+        gd.append('\t\t"level_in_chapter": %d,' % lv["level_in_chapter"])
+        grid = ", ".join('"%s"' % row for row in lv["grid"])
+        gd.append('\t\t"grid": [%s],' % grid)
+        sol = ", ".join(str(x) for x in lv["solution"])
+        gd.append('\t\t"solution": [%s],' % sol)
+        gd.append('\t\t"par": %d,' % lv["par"])
+        gd.append("\t},")
+    gd.append("]")
+    gd.append("")
+    gd_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "level_data.gd")
+    with open(gd_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(gd))
+    print("wrote", out, "and", os.path.normpath(gd_path), len(levels), "levels")
+
+
+if __name__ == "__main__":
+    main()
